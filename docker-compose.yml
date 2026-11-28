@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-userhub}
+      POSTGRES_USER: ${POSTGRES_USER:-userhub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports: ["${POSTGRES_PORT:-5435}:5432"]
+    volumes: ["userhub-data:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-userhub} -d ${POSTGRES_DB:-userhub}"], interval: 5s, timeout: 3s, retries: 10}
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-userhub}
+      DB_USERNAME: ${POSTGRES_USER:-userhub}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      INVOICEZEN_CLIENT_SECRET: ${INVOICEZEN_CLIENT_SECRET:-}
+      BOOKINGZEN_CLIENT_SECRET: ${BOOKINGZEN_CLIENT_SECRET:-}
+      USERHUB_ADMIN_USERNAME: ${USERHUB_ADMIN_USERNAME:?Set USERHUB_ADMIN_USERNAME in .env}
+      USERHUB_ADMIN_PASSWORD: ${USERHUB_ADMIN_PASSWORD:?Set USERHUB_ADMIN_PASSWORD in .env}
+      USERHUB_JWT_PRIVATE_KEY_PATH: /run/userhub-keys/private.pem
+      USERHUB_JWT_PUBLIC_KEY_PATH: /run/userhub-keys/public.pem
+    volumes:
+      - ./.secrets:/run/userhub-keys:ro
+    ports: ["${BACKEND_PORT:-8085}:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  frontend:
+    build: ./frontend
+    ports: ["${FRONTEND_PORT:-3005}:80"]
+    depends_on: [backend]
+volumes: {userhub-data: {}}

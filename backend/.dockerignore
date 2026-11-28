@@ -1,0 +1,14 @@
+target/
+.git/
+.idea/
+.vscode/
+.env
+.env.*
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.log

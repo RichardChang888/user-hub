@@ -1,0 +1,42 @@
+# Operating-system and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+**/application-local.yml
+**/application-local.yaml
+**/application-secrets.yml
+**/application-secrets.yaml
+
+# Product requirement documents and PDFs stay local
+*.pdf
+*[Bb][Rr][Dd]*
+
+# Build output and dependency caches
+backend/target/
+frontend/node_modules/
+frontend/dist/
+target/
+node_modules/
+dist/
+.m2/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Runtime and test artifacts
+*.log
+logs/
+.nyc_output/

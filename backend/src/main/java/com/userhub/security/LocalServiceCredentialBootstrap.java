@@ -1,0 +1,7 @@
+package com.userhub.security;
+import com.userhub.application.ApplicationRepository; import lombok.RequiredArgsConstructor; import org.springframework.boot.*; import org.springframework.security.crypto.password.PasswordEncoder; import org.springframework.stereotype.Component; import org.springframework.transaction.annotation.Transactional; import java.time.Instant; import java.util.*;
+@Component @RequiredArgsConstructor public class LocalServiceCredentialBootstrap implements ApplicationRunner {
+ private final ServiceCredentialRepository credentials; private final ApplicationRepository applications; private final PasswordEncoder encoder;
+ @Override @Transactional public void run(ApplicationArguments args){provision("invoiceZen","invoicezen-service",System.getenv("INVOICEZEN_CLIENT_SECRET"));provision("bookingZen","bookingzen-service",System.getenv("BOOKINGZEN_CLIENT_SECRET"));}
+ private void provision(String appCode,String clientId,String secret){if(secret==null||secret.isBlank())return;var now=Instant.now();var credential=credentials.findByClientId(clientId).orElseGet(()->{var c=new ServiceCredential();c.setId(UUID.randomUUID());c.setClientId(clientId);c.setApplication(applications.findByCode(appCode).orElseThrow());c.setStatus("ACTIVE");c.setCreatedAt(now);return c;});if(credential.getClientSecretHash()==null||!encoder.matches(secret,credential.getClientSecretHash()))credential.setClientSecretHash(encoder.encode(secret));credential.setUpdatedAt(now);credentials.save(credential);}
+}

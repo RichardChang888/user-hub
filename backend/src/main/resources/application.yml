@@ -1,0 +1,32 @@
+spring:
+  application.name: userHub
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/userhub}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  flyway.enabled: true
+management:
+  endpoints.web.exposure.include: health,info,metrics
+  endpoint.health.probes.enabled: true
+springdoc:
+  swagger-ui.path: /swagger-ui.html
+server:
+  error.include-stacktrace: never
+userhub.security:
+  max-failed-logins: 5
+  lock-duration-minutes: 15
+userhub.tokens:
+  issuer: userHub
+  ttl-seconds: 300
+  user-access-ttl-seconds: 900
+  refresh-ttl-seconds: 2592000
+  private-key-path: ${USERHUB_JWT_PRIVATE_KEY_PATH:}
+  public-key-path: ${USERHUB_JWT_PUBLIC_KEY_PATH:}
+userhub.admin:
+  username: ${USERHUB_ADMIN_USERNAME:}
+  password: ${USERHUB_ADMIN_PASSWORD:}
+userhub.cookies:
+  secure: ${AUTH_COOKIE_SECURE:false}

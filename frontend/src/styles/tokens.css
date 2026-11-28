@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+
+  /* Shared ecosystem semantic colours with userHub's controlled purple accent. */
+  --iz-color-ink: #20231f;
+  --iz-color-muted: #718078;
+  --iz-color-primary: #625ee0;
+  --iz-color-primary-hover: #504bc5;
+  --iz-color-accent: #aaa6ff;
+  --iz-color-primary-soft: #eeedff;
+  --iz-color-primary-soft-strong: #dedcfd;
+  --iz-color-navigation: #17182b;
+  --iz-color-navigation-active: #2b2d4d;
+  --iz-color-navigation-text: #b9bfd0;
+  --iz-color-surface: #ffffff;
+  --iz-color-canvas: #f5f6f2;
+  --iz-color-border: #dfe5e1;
+  --iz-color-border-strong: #ccd5cf;
+  --iz-color-danger: #a74740;
+  --iz-color-danger-soft: #f9e9e7;
+  --iz-color-success: #287455;
+  --iz-color-success-soft: #e6f1eb;
+  --iz-color-warning: #7b5a18;
+  --iz-color-warning-soft: #fff3d5;
+  --iz-color-info: #315e8d;
+  --iz-color-info-soft: #e8f1fa;
+
+  --iz-space-1: 4px;
+  --iz-space-2: 8px;
+  --iz-space-3: 12px;
+  --iz-space-4: 16px;
+  --iz-space-5: 24px;
+  --iz-space-6: 32px;
+
+  --iz-radius-sm: 9px;
+  --iz-radius-md: 14px;
+  --iz-radius-lg: 20px;
+  --iz-radius-pill: 999px;
+
+  --iz-shadow-card: 0 12px 32px rgba(19, 38, 31, 0.07);
+  --iz-shadow-modal: 0 24px 70px rgba(19, 30, 26, 0.22);
+  --iz-focus-ring: 0 0 0 3px rgba(98, 94, 224, 0.16);
+
+  --iz-sidebar-width: 244px;
+  --iz-sidebar-compact-width: 82px;
+  --iz-page-gutter: 42px;
+  --iz-mobile-gutter: 14px;
+  --iz-mobile-nav-height: 72px;
+  --iz-mobile-nav-clearance: 92px;
+
+  --iz-font-body: "DM Sans", sans-serif;
+  --iz-font-heading: "Manrope", sans-serif;
+  --iz-type-page-title: 27px;
+  --iz-type-mobile-title: 21px;
+  --iz-type-section-title: 17px;
+  --iz-type-modal-title: 25px;
+  --iz-type-body: 14px;
+  --iz-type-body-small: 12px;
+  --iz-type-label: 11px;
+  --iz-type-eyebrow: 9px;
+  --iz-type-table-heading: 10px;
+  --iz-type-status: 9px;
+  --iz-type-metric: 24px;
+}
