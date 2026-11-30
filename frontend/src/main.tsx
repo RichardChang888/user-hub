@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
+import IdleSession, { endIdleSession, startIdleSession } from "./IdleSession";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Activity,
@@ -141,7 +142,7 @@ type ManagedApp = {
   permissions: string[];
   createdAt: string;
 };
-function App() {
+function App({ signOut }: { signOut: () => void }) {
   const [users, setUsers] = useState<User[]>([]),
     [query, setQuery] = useState(""),
     [live, setLive] = useState(true),
@@ -221,12 +222,6 @@ function App() {
     }
   };
   const authenticated = (_: string) => setToast("Administrator signed in");
-  const signOut = async () => {
-    await fetch("/api/v1/admin/auth/logout", { method: "POST" }).catch(
-      () => {},
-    );
-    window.location.replace("/");
-  };
   return (
     <div className="app">
       <aside>
@@ -1824,7 +1819,26 @@ function AuthGate() {
       .catch(() => setToken(""))
       .finally(() => setChecking(false));
   }, []);
+  const resetSession = useCallback(() => {
+    window.history.replaceState({}, "", "/");
+    setToken("");
+  }, []);
+  const signingOut = useRef(false);
+  const signOut = useCallback(async () => {
+    if (signingOut.current) return;
+    signingOut.current = true;
+    try {
+      await fetch("/api/v1/admin/auth/logout", { method: "POST" });
+    } catch {
+      // Return to sign-in even if the server session has already expired.
+    } finally {
+      endIdleSession();
+      resetSession();
+      signingOut.current = false;
+    }
+  }, [resetSession]);
   const authenticated = (value: string) => {
+    startIdleSession();
     window.history.replaceState({}, "", "/");
     setToken(value);
   };
@@ -1837,7 +1851,10 @@ function AuthGate() {
       </div>
     );
   if (!token) return <AdminLogin authenticated={authenticated} />;
-  return <App />;
+  return <>
+    <App signOut={signOut} />
+    <IdleSession onSignOut={signOut} onOtherTabSignOut={resetSession} />
+  </>;
 }
 function Drawer({
   user,

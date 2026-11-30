@@ -30,3 +30,6 @@ userhub.admin:
   password: ${USERHUB_ADMIN_PASSWORD:}
 userhub.cookies:
   secure: ${AUTH_COOKIE_SECURE:false}
+
+userhub.session:
+  inactivity-timeout-minutes: ${SESSION_INACTIVITY_TIMEOUT_MINUTES:10}
